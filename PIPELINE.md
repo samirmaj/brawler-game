@@ -223,3 +223,14 @@ Stray colours inside a material (light blue in the hoodie, brown in the hood) ar
 `python tools/color_rules.py <fighter> init` guesses which palette colours belong to which material (chart: `art_guides/<f>/materials.png`); correct the lists in `content/characters/<f>/color_rules.json` if needed.
 `python tools/color_rules.py <fighter> report` lists every case ("colour X inside material Y", with counts and zoomed examples in `offcolor_report.png`) under `"found"` with `"to": null`. Set `to` to a colour, `"nearest"` (closest shade of that material) or `"keep"`, run report again (decided cases move to `"rules"`), then `rebuild_art.py`.
 Rules are applied wherever an import copy is saved (import, patch_frame, lock_region), so every rebuild and every future sheet is cleaned the same way. Hand edits sit on top and are not changed. Pixels on the silhouette edge and dark line colours (outlines, seams) are left out; `report --lines` lists the dark ones separately.
+
+## Hand painting in Aseprite (tools/aseprite_bridge.py)
+
+Hand cleanup is done in Aseprite, on the practice copy:
+
+    python tools/aseprite_bridge.py open ally_edit idle     # writes aseprite/idle.aseprite, launches Aseprite
+    (paint, Ctrl+S in Aseprite)
+    python tools/aseprite_bridge.py save ally_edit idle     # back into the game as hand edits
+    python tools/promote_edits.py ally_edit ally_v2 idle    # to the real fighter when happy
+
+The file is indexed with the locked palette ordered by material ramps (entries named "hoodie 3/6", for shading ink). It has a `sprite` layer, a `still (linked)` layer when the bottom of every frame is identical (edit once, all frames change), and a hidden `reference (not exported)` layer with the import before any hand edits. On save, visible layers are flattened (never layers whose name starts with "ref"), the PNG is written, the edit layer records the changes, and changed frame durations go into fighter.json. Don't resize the canvas. Added or removed frames can't be hand edits: `save ... --as NEW` keeps them as a new animation. Aseprite's own path: set the `ASEPRITE` environment variable if it isn't found.
