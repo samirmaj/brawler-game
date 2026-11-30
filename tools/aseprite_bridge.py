@@ -86,7 +86,9 @@ def write_ase(path: Path, w: int, h: int, layers, frames, palette, tags, transpa
                 chunks.append(_chunk(0x2004, d + _string(ly["name"])))
         for li, cel in sorted(fr["cels"].items()):
             if cel[0] == "link":
-                d = struct.pack("<HhhBHh", li, 0, 0, 255, 1, 0) + bytes(5) + struct.pack("<H", cel[1])
+                # Aseprite draws a linked cel at the position stored in the link itself
+                src = frames[cel[1]]["cels"][li]
+                d = struct.pack("<HhhBHh", li, src[1], src[2], 255, 1, 0) + bytes(5) + struct.pack("<H", cel[1])
             else:
                 _, x, y, img = cel
                 d = struct.pack("<HhhBHh", li, x, y, 255, 2, 0) + bytes(5)
@@ -180,8 +182,8 @@ def read_ase(path: Path):
             if c[0] == "link":
                 src = frames[c[1]]["cels"].get(li)
                 if src and src[0] == "img":
-                    # a linked cel shows the same image, but may sit at its own position
-                    fr["cels"][li] = src
+                    # same image as the frame it links to, drawn at the link's own position
+                    fr["cels"][li] = ("img", c[2], c[3], c[4], src[4])
     for fr in frames:
         fr["cels"] = {li: c[1:] for li, c in fr["cels"].items() if c[0] == "img"}
     return {"w": w, "h": h, "depth": depth, "transparent": transparent, "palette": pal,
