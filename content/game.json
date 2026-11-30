@@ -1,0 +1,22 @@
+{
+  "_comment": "Top-level game settings. 'player' is a folder name in content/characters/, 'stages' are folder names in content/stages/ played in order.",
+  "title": "STREET FIST",
+  "resolution": [640, 360],
+  "player": "ally_v2",
+  "lives": 3,
+  "stages": ["street"],
+  "controls": {
+    "left": ["left", "a"],
+    "right": ["right", "d"],
+    "up": ["up", "w"],
+    "down": ["down", "s"],
+    "attack": ["j", "z"],
+    "jump": ["k", "x", "space"],
+    "special": ["l", "c"]
+  },
+  "gamepad": {
+    "attack": 2,
+    "jump": 0,
+    "special": 3
+  }
+}

@@ -1,0 +1,240 @@
+{
+  "_comment": "Recorded art steps, run in order by tools/rebuild_art.py. Safe to edit.",
+  "steps": [
+    {
+      "tool": "import_sprites",
+      "key": "idle",
+      "args": [
+        "raw/hero_idle2.jpg",
+        "hero",
+        "idle",
+        "--order",
+        "1,4",
+        "--height",
+        "137",
+        "--fps",
+        "1.1"
+      ]
+    },
+    {"tool": "auto_hitbox", "key": "hurtbox", "args": ["hero", "--hurtbox"]},
+    {
+      "tool": "import_sprites",
+      "key": "walk",
+      "args": [
+        "raw/hero_walk7.jpg",
+        "hero",
+        "walk",
+        "--frames",
+        "7",
+        "--order",
+        "1,4,5,7",
+        "--height",
+        "137",
+        "--fps",
+        "8"
+      ]
+    },
+    {
+      "tool": "import_sprites",
+      "key": "punch",
+      "args": [
+        "raw/hero_punch.jpg",
+        "hero",
+        "punch",
+        "--frames",
+        "4",
+        "--add",
+        "raw/hero_idle2.jpg",
+        "--ref-pose",
+        "1",
+        "--height",
+        "137",
+        "--order",
+        "5,2,2,5",
+        "--align",
+        "back",
+        "--once",
+        "--durations",
+        "50,80,70,60"
+      ]
+    },
+    {
+      "tool": "import_sprites",
+      "key": "uppercut",
+      "args": [
+        "raw/hero_uppercut_a.jpg",
+        "hero",
+        "uppercut",
+        "--frames",
+        "3",
+        "--match-head",
+        "2",
+        "--order",
+        "1,2,3,3",
+        "--fps",
+        "12",
+        "--once"
+      ]
+    },
+    {
+      "tool": "import_sprites",
+      "key": "jump",
+      "args": [
+        "raw/hero_jump_kick.jpg",
+        "hero",
+        "jump",
+        "--match-head",
+        "1",
+        "--align",
+        "head",
+        "--order",
+        "1",
+        "--once"
+      ]
+    },
+    {
+      "tool": "import_sprites",
+      "key": "jump_kick",
+      "args": [
+        "raw/hero_jump_kick.jpg",
+        "hero",
+        "jump_kick",
+        "--match-head",
+        "1",
+        "--align",
+        "head",
+        "--order",
+        "2,3,3",
+        "--once",
+        "--durations",
+        "80,120,120"
+      ]
+    },
+    {
+      "tool": "import_sprites",
+      "key": "dodge",
+      "args": ["raw/hero_dodge.jpg", "hero", "dodge", "--order", "2", "--height", "118", "--once"]
+    },
+    {
+      "tool": "import_sprites",
+      "key": "intro",
+      "args": [
+        "raw/hero_dodge2_front.jpg",
+        "hero",
+        "intro",
+        "--order",
+        "1",
+        "--once",
+        "--tolerance",
+        "0.32",
+        "--height",
+        "142"
+      ]
+    },
+    {
+      "tool": "import_sprites",
+      "key": "knockout",
+      "args": [
+        "raw/hero_puch_frame1_2_4.jpg",
+        "hero",
+        "knockout",
+        "--add",
+        "raw/hero_punch_frame3.jpg",
+        "--add",
+        "raw/hero_punch_frame1_2.jpg",
+        "--add",
+        "raw/hero_punch_frame2_4.jpg",
+        "--ref-pose",
+        "1",
+        "--height",
+        "137",
+        "--align",
+        "back",
+        "--once",
+        "--durations",
+        "50,60,110,110,100",
+        "--order",
+        "1,2,7,7,4",
+        "--ref-by",
+        "head"
+      ]
+    },
+    {
+      "tool": "import_sprites",
+      "key": "knockout_smile",
+      "args": [
+        "raw/hero_puch_frame1_2_4.jpg",
+        "hero",
+        "knockout_smile",
+        "--add",
+        "raw/hero_punch_frame3.jpg",
+        "--add",
+        "raw/hero_punch_frame1_2.jpg",
+        "--add",
+        "raw/hero_punch_frame2_4.jpg",
+        "--ref-pose",
+        "1",
+        "--height",
+        "137",
+        "--align",
+        "back",
+        "--once",
+        "--durations",
+        "50,60,110,110,100",
+        "--order",
+        "10,2,7,7,12",
+        "--ref-by",
+        "head"
+      ]
+    },
+    {
+      "tool": "import_sprites",
+      "key": "knockout_fierce",
+      "args": [
+        "raw/hero_puch_frame1_2_4.jpg",
+        "hero",
+        "knockout_fierce",
+        "--add",
+        "raw/hero_punch_frame3.jpg",
+        "--add",
+        "raw/hero_punch_frame1_2.jpg",
+        "--add",
+        "raw/hero_punch_frame2_4.jpg",
+        "--ref-pose",
+        "1",
+        "--height",
+        "137",
+        "--align",
+        "back",
+        "--once",
+        "--durations",
+        "50,60,110,110,100",
+        "--order",
+        "14,16,7,7,16",
+        "--ref-by",
+        "head"
+      ]
+    },
+    {
+      "tool": "import_portrait",
+      "key": "portrait",
+      "args": ["raw/hero_idle2.jpg", "hero", "--pose", "6"]
+    },
+    {"tool": "auto_hitbox", "key": "punch", "args": ["hero", "punch"]},
+    {
+      "tool": "auto_hitbox",
+      "key": "punch_finisher",
+      "args": ["hero", "punch_finisher", "--active", "1-3"]
+    },
+    {
+      "tool": "auto_hitbox",
+      "key": "jump_kick",
+      "args": ["hero", "jump_kick", "--active", "1-2", "--limb", "leg"]
+    },
+    {
+      "tool": "import_expressions",
+      "key": "front,fierce,profile",
+      "args": ["raw/hero_idle2.jpg", "hero", "--poses", "5,6,7", "--names", "front,fierce,profile"]
+    }
+  ]
+}

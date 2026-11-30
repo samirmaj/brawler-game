@@ -1,0 +1,46 @@
+{
+  "_comment": "Layers draw back-to-front. parallax 0 = static, 1 = moves with the floor. repeat=false lets you paint one long image (e.g. 2400 px wide) instead of a tile. Waves start when the player walks past trigger_x; the camera locks until they're all beaten.",
+  "name": "Downtown",
+  "length": 3200,
+  "floor": [250, 352],
+  "player_start": [80, 300],
+  "layers": [
+    {"file": "sky.png", "parallax": 0.0, "placeholder": "sky"},
+    {"file": "buildings.png", "parallax": 0.35, "y": 13, "placeholder": "buildings"},
+    {"file": "street.png", "parallax": 1.0, "placeholder": "street"}
+  ],
+  "waves": [
+    {
+      "trigger_x": 267,
+      "spawns": [
+        {"enemy": "brawler", "side": "right"},
+        {"enemy": "brawler", "side": "right", "delay": 1.0}
+      ]
+    },
+    {
+      "trigger_x": 1067,
+      "spawns": [
+        {"enemy": "brawler", "side": "right"},
+        {"enemy": "slugger", "side": "right", "delay": 0.8},
+        {"enemy": "brawler", "side": "left", "delay": 2.0}
+      ]
+    },
+    {
+      "trigger_x": 2000,
+      "spawns": [
+        {"enemy": "brawler", "side": "right"},
+        {"enemy": "slugger", "side": "left", "delay": 0.5},
+        {"enemy": "brawler", "side": "right", "delay": 2.5},
+        {"enemy": "slugger", "side": "right", "delay": 3.5}
+      ]
+    },
+    {
+      "trigger_x": 2733,
+      "spawns": [
+        {"enemy": "brute", "side": "right"},
+        {"enemy": "brawler", "side": "left", "delay": 1.5},
+        {"enemy": "slugger", "side": "right", "delay": 3.0}
+      ]
+    }
+  ]
+}

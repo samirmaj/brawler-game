@@ -1,0 +1,289 @@
+{
+  "_comment": "Recorded art steps, run in order by tools/rebuild_art.py. Ally is built from Codex art (idle, walk, punch); knockout, jumps and dodge are still Nano poses until Codex versions exist. Older versions: recipes_nano_green.json, recipes_white_sheets.json.",
+  "steps": [
+    {
+      "tool": "import_sprites",
+      "key": "idle",
+      "args": [
+        "raw/ally-art/roxy-combat-idle-green.png",
+        "ally_v2",
+        "idle",
+        "--native",
+        "--detail",
+        "2",
+        "--size",
+        "0.9",
+        "--durations",
+        "160,160,160,160,160,160",
+        "--stabilize",
+        "loop"
+      ]
+    },
+    {"tool": "auto_hitbox", "key": "hurtbox", "args": ["ally_v2", "--hurtbox"]},
+    {
+      "tool": "import_sprites",
+      "key": "walk8",
+      "args": [
+        "raw/ally-art/ally-walk-in-betweens.png",
+        "ally_v2",
+        "walk8",
+        "--add",
+        "raw/ally-art/ally-walk-frame.png",
+        "--native",
+        "--detail",
+        "2",
+        "--size",
+        "0.9",
+        "--align",
+        "body",
+        "--match-colors",
+        "--stabilize",
+        "loop",
+        "--order",
+        "1,2,3,9,4,5,7,8",
+        "--durations",
+        "80,50,60,70,50,50,60,90"
+      ]
+    },
+    {
+      "tool": "import_sprites",
+      "key": "punch",
+      "args": [
+        "raw/ally-art/roxy-punch-green.png",
+        "ally_v2",
+        "punch",
+        "--native",
+        "--detail",
+        "2",
+        "--size",
+        "0.9",
+        "--align",
+        "back",
+        "--once",
+        "--durations",
+        "40,40,40,90,60,50"
+      ]
+    },
+    {
+      "tool": "import_sprites",
+      "key": "knockout",
+      "args": [
+        "raw/ally_v2/poses_green.jpg",
+        "ally_v2",
+        "knockout",
+        "--native",
+        "--detail",
+        "2",
+        "--size",
+        "0.9",
+        "--order",
+        "1,3,3,1",
+        "--align",
+        "back",
+        "--once",
+        "--durations",
+        "50,110,110,100"
+      ]
+    },
+    {
+      "tool": "import_sprites",
+      "key": "jump",
+      "args": [
+        "raw/ally_v2/poses_green.jpg",
+        "ally_v2",
+        "jump",
+        "--native",
+        "--detail",
+        "2",
+        "--size",
+        "0.9",
+        "--order",
+        "10",
+        "--align",
+        "head"
+      ]
+    },
+    {
+      "tool": "import_sprites",
+      "key": "jump_kick",
+      "args": [
+        "raw/ally_v2/poses_green.jpg",
+        "ally_v2",
+        "jump_kick",
+        "--native",
+        "--detail",
+        "2",
+        "--size",
+        "0.9",
+        "--order",
+        "6,6,6",
+        "--align",
+        "head",
+        "--once",
+        "--durations",
+        "80,120,120"
+      ]
+    },
+    {
+      "tool": "import_sprites",
+      "key": "dodge",
+      "args": [
+        "raw/ally_v2/poses_green.jpg",
+        "ally_v2",
+        "dodge",
+        "--native",
+        "--detail",
+        "2",
+        "--size",
+        "0.9",
+        "--order",
+        "7"
+      ]
+    },
+    {
+      "tool": "auto_hitbox",
+      "key": "punch",
+      "args": ["ally_v2", "punch", "--active", "3-3", "--front"]
+    },
+    {
+      "tool": "auto_hitbox",
+      "key": "punch_finisher",
+      "args": ["ally_v2", "punch_finisher", "--active", "1-3"]
+    },
+    {
+      "tool": "auto_hitbox",
+      "key": "jump_kick",
+      "args": ["ally_v2", "jump_kick", "--active", "1-2", "--limb", "leg"]
+    },
+    {
+      "tool": "patch_frame",
+      "key": "walk8:4",
+      "args": ["ally_v2", "walk8", "--from", "3", "--to", "4", "--region", "98,66,42,42"]
+    },
+    {
+      "tool": "import_sprites",
+      "key": "walk",
+      "args": [
+        "raw/ally-art/ally-walk01.png",
+        "ally_v2",
+        "walk",
+        "--native",
+        "--detail",
+        "2",
+        "--size",
+        "0.9",
+        "--align",
+        "body",
+        "--durations",
+        "125,125,125,125",
+        "--order",
+        "1,2,3,6"
+      ]
+    },
+    {
+      "tool": "patch_frame",
+      "key": "idle:1,2,3,4,5,6:face",
+      "args": [
+        "ally_v2",
+        "idle",
+        "--from",
+        "walk:3",
+        "--part",
+        "face",
+        "--to",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "--follow-head"
+      ]
+    },
+    {
+      "tool": "import_sprites",
+      "key": "expr_codex",
+      "args": [
+        "raw/ally-art/ally-expressive-codex.png",
+        "ally_v2",
+        "expr_codex",
+        "--native",
+        "--detail",
+        "2",
+        "--size",
+        "0.9"
+      ]
+    },
+    {
+      "tool": "patch_frame",
+      "key": "idle:1,2,3,4,5,6:mouth",
+      "args": [
+        "ally_v2",
+        "idle",
+        "--from",
+        "expr_codex:1",
+        "--part",
+        "mouth",
+        "--to",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "--follow-head"
+      ]
+    },
+    {
+      "tool": "patch_frame",
+      "key": "walk:1,2,3,4:mouth",
+      "args": [
+        "ally_v2",
+        "walk",
+        "--from",
+        "expr_codex:1",
+        "--part",
+        "mouth",
+        "--to",
+        "1",
+        "2",
+        "3",
+        "4"
+      ]
+    },
+    {
+      "tool": "patch_frame",
+      "key": "punch:3,4,5:mouth",
+      "args": ["ally_v2", "punch", "--from", "expr_codex:3", "--part", "mouth", "--to", "3", "4", "5"]
+    },
+    {
+      "tool": "patch_frame",
+      "key": "knockout:2,3:mouth",
+      "args": ["ally_v2", "knockout", "--from", "expr_codex:3", "--part", "mouth", "--to", "2", "3"]
+    },
+    {
+      "tool": "patch_frame",
+      "key": "punch:1,2,3,4,5,6:eyes",
+      "args": [
+        "ally_v2",
+        "punch",
+        "--from",
+        "idle:1",
+        "--part",
+        "eyes",
+        "--to",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+      ]
+    },
+    {
+      "tool": "lock_region",
+      "key": "idle:below150",
+      "args": ["ally_v2", "idle", "--below", "150"]
+    }
+  ]
+}

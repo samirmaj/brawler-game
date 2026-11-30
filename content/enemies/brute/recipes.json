@@ -1,0 +1,31 @@
+{
+  "_comment": "Recorded art steps, run in order by tools/rebuild_art.py. Safe to edit.",
+  "steps": [
+    {
+      "tool": "import_sprites",
+      "key": "idle",
+      "args": ["raw/brute_guard.jpg", "brute", "idle", "--frames", "1", "--height", "161"]
+    },
+    {"tool": "auto_hitbox", "key": "hurtbox", "args": ["brute", "--hurtbox"]},
+    {
+      "tool": "import_sprites",
+      "key": "walk",
+      "args": [
+        "raw/mohawk_walk2k.jpg",
+        "brute",
+        "walk",
+        "--frames",
+        "5",
+        "--height",
+        "161",
+        "--fps",
+        "7"
+      ]
+    },
+    {
+      "tool": "import_portrait",
+      "key": "portrait",
+      "args": ["raw/brute_ref.jpg", "brute", "--crop", "598,543,182,182"]
+    }
+  ]
+}

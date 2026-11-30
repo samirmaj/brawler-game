@@ -1,0 +1,10 @@
+{
+  "_comment": "Face parts of this character, as x,y,w,h inside the reference frame (frame 1 of the idle, as imported). patch_frame.py --part eyes|nose|mouth|face uses them: the tool finds the same face in any other frame by matching, so a part can be taken from (or put into) any animation.",
+  "reference": "idle:1",
+  "parts": {
+    "face": [119, 85, 20, 18],
+    "eyes": [119, 85, 20, 9],
+    "nose": [128, 94, 8, 4],
+    "mouth": [123, 97, 14, 6]
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "_comment": "Brute: guard pose from Flow; missing animations use procedural stand-ins until their sheets are imported.",
+  "name": "Brute",
+  "frame_size": [216, 216],
+  "anchor": [108, 208],
+  "hp": 100,
+  "walk_speed": [95, 50],
+  "hurtbox": [-24, -160, 48, 160],
+  "shadow": 83,
+  "score": 300,
+  "armor": true,
+  "animations": {
+    "idle": {"file": "idle.png", "frames": 1, "fps": 1, "breathe": [1, 2.0], "status": "draft"},
+    "smash": {"file": "idle.png", "frames": 4, "fps": 4, "loop": false, "motion": "lunge"},
+    "walk": {"file": "walk.png", "frames": 5, "fps": 7.0, "status": "draft"}
+  },
+  "moves": {
+    "smash": {
+      "_comment": "Heavy and slow. armor=true means your hits don't interrupt it.",
+      "animation": "smash",
+      "damage": 20,
+      "hitbox": [10, -125, 80, 115],
+      "active": [2, 2],
+      "knockback": 320,
+      "knockdown": true,
+      "launch": 500,
+      "hitstop": 0.1,
+      "depth_range": 22
+    }
+  },
+  "ai": {
+    "moves": ["smash"],
+    "attack_range": 95,
+    "depth_tolerance": 12,
+    "keep_distance": 190,
+    "cooldown": [1.8, 3.0],
+    "aggression": 0.8,
+    "reaction": [0.35, 0.6],
+    "speed_scale": 0.7
+  },
+  "sprite_import": {
+    "height": 161
+  },
+  "portrait": "portrait.png"
+}

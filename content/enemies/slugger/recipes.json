@@ -1,0 +1,16 @@
+{
+  "_comment": "Recorded art steps, run in order by tools/rebuild_art.py. Safe to edit.",
+  "steps": [
+    {
+      "tool": "import_sprites",
+      "key": "idle",
+      "args": ["raw/slugger_guard.jpg", "slugger", "idle", "--frames", "1", "--height", "137"]
+    },
+    {"tool": "auto_hitbox", "key": "hurtbox", "args": ["slugger", "--hurtbox"]},
+    {
+      "tool": "import_portrait",
+      "key": "portrait",
+      "args": ["raw/slugger_ref.jpg", "slugger", "--crop", "585,515,215,215"]
+    }
+  ]
+}

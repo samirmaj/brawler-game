@@ -1,0 +1,31 @@
+{
+  "_comment": "Recorded art steps, run in order by tools/rebuild_art.py. Safe to edit.",
+  "steps": [
+    {
+      "tool": "import_sprites",
+      "key": "idle",
+      "args": ["raw/brawler_guard.jpg", "brawler", "idle", "--frames", "1", "--height", "142"]
+    },
+    {"tool": "auto_hitbox", "key": "hurtbox", "args": ["brawler", "--hurtbox"]},
+    {
+      "tool": "import_sprites",
+      "key": "walk",
+      "args": [
+        "raw/brawler_walk.png",
+        "brawler",
+        "walk",
+        "--frames",
+        "5",
+        "--height",
+        "142",
+        "--fps",
+        "8"
+      ]
+    },
+    {
+      "tool": "import_portrait",
+      "key": "portrait",
+      "args": ["raw/brawler_ref.jpg", "brawler", "--crop", "575,505,210,210"]
+    }
+  ]
+}

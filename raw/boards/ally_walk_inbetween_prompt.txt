@@ -1,0 +1,14 @@
+Use the attached image as the layout and style reference.
+
+It is a 8-frame looping animation of the character, read left to right, top to bottom.
+The cells marked KEY are finished frames: redraw them exactly as they are (same pose, same size,
+same pixel size, same colours, same position on the ground line).
+The 4 cells marked DRAW show two dark-green outlines: the frame before (thick, lighter
+outline) and the frame after (thin, darker outline).
+In each of those cells draw the character in the pose exactly halfway between those two frames:
+legs, arms, head and hips halfway, feet on the same ground line, same size and pixel size.
+Body parts that don't move between the two neighbours must stay pixel-identical (hood, hair,
+face, jacket). Only the moving limbs change.
+
+Output: all 8 frames in the same grid (4 per row), flat pure green background (#00FF00),
+no ghosts, no text, no labels, no shadows, no ground line. 16-bit pixel art, crisp pixels, no blur.

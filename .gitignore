@@ -1,0 +1,12 @@
+# Python
+__pycache__/
+*.pyc
+
+# safety copies - git history replaces them
+backups/
+**/_backup/
+
+# generated previews (any tool regenerates them); keep hand-written notes
+art_guides/**
+!art_guides/**/
+!art_guides/**/*.md

@@ -1,0 +1,268 @@
+{
+  "_comment": "Materials and off-colour rules. See tools/color_rules.py. A colour may be listed in several materials. 'everywhere' = allowed inside any material (outline, seams).",
+  "everywhere": ["#07070a", "#120b12", "#131119"],
+  "materials": {
+    "hoodie": ["#6f666c", "#76767f", "#837a7b", "#8b8481", "#858e9a", "#a8a19a"],
+    "hair": ["#43282a", "#502c2a", "#622e2f", "#8a4f4e"],
+    "skin": ["#f4b297", "#c4a598", "#bd7e72", "#b5988e", "#8d6a6a", "#8a4f4e"],
+    "jacket": [
+      "#19131c",
+      "#1e1321",
+      "#191821",
+      "#211824",
+      "#1f1c27",
+      "#201e2b",
+      "#2c1a24",
+      "#1f2332",
+      "#2c202a",
+      "#292535",
+      "#3f1f24",
+      "#302633",
+      "#2f2b3e",
+      "#3c313f",
+      "#3d3c50",
+      "#4c414d",
+      "#654f56",
+      "#50556a"
+    ],
+    "jeans": [
+      "#2f3046",
+      "#303c57",
+      "#3b4c6a",
+      "#405676",
+      "#435c7c",
+      "#496182",
+      "#50698c",
+      "#5c7b9d",
+      "#6987a9"
+    ],
+    "shoes": ["#531a25", "#661e2a", "#622e2f", "#8d6a6a"],
+    "soles": ["#f7d3c0", "#c4a598", "#b5988e"]
+  },
+  "unassigned": [],
+  "rules": [],
+  "found": [
+    {
+      "in": "jeans",
+      "from": "#2f2b3e",
+      "count": 145,
+      "where": "idle 47, punch 34, walk 26, jump_kick 15, knockout 12, dodge 6, jump 5",
+      "to": null
+    },
+    {
+      "in": "jacket",
+      "from": "#2f3046",
+      "count": 118,
+      "where": "punch 85, walk 16, idle 13, jump_kick 3, jump 1",
+      "to": null
+    },
+    {
+      "in": "jacket",
+      "from": "#43282a",
+      "count": 86,
+      "where": "knockout 26, idle 23, punch 14, walk 10, jump 6, dodge 4, jump_kick 3",
+      "to": null
+    },
+    {
+      "in": "jacket",
+      "from": "#6f666c",
+      "count": 73,
+      "where": "punch 29, idle 26, walk 10, jump 3, jump_kick 3, knockout 2",
+      "to": null
+    },
+    {
+      "in": "hair",
+      "from": "#3f1f24",
+      "count": 59,
+      "where": "idle 24, punch 19, walk 13, jump_kick 3",
+      "to": null
+    },
+    {
+      "in": "jacket",
+      "from": "#837a7b",
+      "count": 30,
+      "where": "idle 23, punch 5, knockout 2",
+      "to": null
+    },
+    {
+      "in": "jacket",
+      "from": "#502c2a",
+      "count": 27,
+      "where": "walk 8, idle 7, punch 5, knockout 4, jump 2, dodge 1",
+      "to": null
+    },
+    {
+      "in": "skin",
+      "from": "#622e2f",
+      "count": 27,
+      "where": "punch 10, walk 6, idle 5, jump_kick 3, knockout 2, jump 1",
+      "to": null
+    },
+    {
+      "in": "skin",
+      "from": "#f7d3c0",
+      "count": 27,
+      "where": "idle 21, walk 3, punch 2, jump 1",
+      "to": null
+    },
+    {
+      "in": "shoes",
+      "from": "#8a4f4e",
+      "count": 26,
+      "where": "idle 12, punch 7, knockout 4, walk 3",
+      "to": null
+    },
+    {
+      "in": "hoodie",
+      "from": "#f7d3c0",
+      "count": 24,
+      "where": "idle 12, punch 10, walk 2",
+      "to": null
+    },
+    {
+      "in": "hoodie",
+      "from": "#b5988e",
+      "count": 23,
+      "where": "idle 12, walk 10, punch 1",
+      "to": null
+    },
+    {
+      "in": "hoodie",
+      "from": "#4c414d",
+      "count": 22,
+      "where": "idle 9, punch 7, knockout 4, walk 2",
+      "to": null
+    },
+    {
+      "in": "skin",
+      "from": "#654f56",
+      "count": 18,
+      "where": "idle 6, walk 4, jump_kick 3, knockout 2, jump 2, dodge 1",
+      "to": null
+    },
+    {
+      "in": "shoes",
+      "from": "#654f56",
+      "count": 18,
+      "where": "walk 5, punch 4, knockout 4, jump_kick 3, jump 2",
+      "to": null
+    },
+    {
+      "in": "jacket",
+      "from": "#531a25",
+      "count": 16,
+      "where": "knockout 6, punch 4, walk 4, jump 1, dodge 1",
+      "to": null
+    },
+    {"in": "hoodie", "from": "#654f56", "count": 15, "where": "idle 12, walk 3", "to": null},
+    {
+      "in": "shoes",
+      "from": "#b5988e",
+      "count": 14,
+      "where": "idle 6, jump_kick 3, walk 3, knockout 2",
+      "to": null
+    },
+    {
+      "in": "hoodie",
+      "from": "#c4a598",
+      "count": 12,
+      "where": "idle 6, walk 4, punch 2",
+      "to": null
+    },
+    {
+      "in": "jacket",
+      "from": "#bd7e72",
+      "count": 11,
+      "where": "punch 7, idle 3, jump 1",
+      "to": null
+    },
+    {
+      "in": "skin",
+      "from": "#531a25",
+      "count": 11,
+      "where": "punch 6, knockout 4, walk 1",
+      "to": null
+    },
+    {
+      "in": "shoes",
+      "from": "#f7d3c0",
+      "count": 10,
+      "where": "walk 5, punch 4, jump 1",
+      "to": null
+    },
+    {
+      "in": "hair",
+      "from": "#661e2a",
+      "count": 10,
+      "where": "punch 5, jump_kick 3, knockout 2",
+      "to": null
+    },
+    {"in": "jacket", "from": "#661e2a", "count": 9, "where": "idle 6, punch 3", "to": null},
+    {
+      "in": "jacket",
+      "from": "#8b8481",
+      "count": 8,
+      "where": "idle 6, punch 1, walk 1",
+      "to": null
+    },
+    {"in": "shoes", "from": "#3f1f24", "count": 7, "where": "knockout 4, walk 3", "to": null},
+    {"in": "soles", "from": "#8d6a6a", "count": 6, "where": "idle 6", "to": null},
+    {"in": "hair", "from": "#f7d3c0", "count": 6, "where": "idle 6", "to": null},
+    {
+      "in": "hair",
+      "from": "#b5988e",
+      "count": 6,
+      "where": "jump_kick 3, punch 2, walk 1",
+      "to": null
+    },
+    {
+      "in": "hair",
+      "from": "#654f56",
+      "count": 6,
+      "where": "jump_kick 3, knockout 2, punch 1",
+      "to": null
+    },
+    {
+      "in": "jacket",
+      "from": "#3b4c6a",
+      "count": 5,
+      "where": "punch 2, walk 2, idle 1",
+      "to": null
+    },
+    {
+      "in": "hoodie",
+      "from": "#50556a",
+      "count": 5,
+      "where": "punch 2, knockout 2, dodge 1",
+      "to": null
+    },
+    {"in": "jacket", "from": "#303c57", "count": 4, "where": "idle 3, walk 1", "to": null},
+    {"in": "jacket", "from": "#8a4f4e", "count": 4, "where": "idle 3, walk 1", "to": null},
+    {"in": "skin", "from": "#502c2a", "count": 4, "where": "walk 3, punch 1", "to": null},
+    {"in": "jacket", "from": "#76767f", "count": 3, "where": "punch 2, walk 1", "to": null},
+    {"in": "shoes", "from": "#8b8481", "count": 3, "where": "walk 2, punch 1", "to": null},
+    {"in": "shoes", "from": "#6f666c", "count": 3, "where": "knockout 2, punch 1", "to": null},
+    {"in": "shoes", "from": "#502c2a", "count": 3, "where": "knockout 2, punch 1", "to": null},
+    {"in": "hair", "from": "#f4b297", "count": 3, "where": "knockout 2, punch 1", "to": null},
+    {"in": "shoes", "from": "#a8a19a", "count": 3, "where": "knockout 2, walk 1", "to": null},
+    {"in": "shoes", "from": "#c4a598", "count": 3, "where": "walk 3", "to": null},
+    {"in": "soles", "from": "#a8a19a", "count": 3, "where": "walk 3", "to": null},
+    {"in": "skin", "from": "#43282a", "count": 2, "where": "idle 2", "to": null},
+    {"in": "jeans", "from": "#3c313f", "count": 2, "where": "punch 2", "to": null},
+    {"in": "hair", "from": "#8d6a6a", "count": 2, "where": "punch 1, jump 1", "to": null},
+    {"in": "hoodie", "from": "#8d6a6a", "count": 2, "where": "punch 1, walk 1", "to": null},
+    {"in": "shoes", "from": "#bd7e72", "count": 2, "where": "punch 1, dodge 1", "to": null},
+    {"in": "hair", "from": "#bd7e72", "count": 2, "where": "punch 1, jump 1", "to": null},
+    {"in": "jacket", "from": "#b5988e", "count": 2, "where": "jump 1, dodge 1", "to": null},
+    {"in": "jacket", "from": "#622e2f", "count": 2, "where": "walk 2", "to": null},
+    {"in": "shoes", "from": "#f4b297", "count": 2, "where": "walk 2", "to": null},
+    {"in": "hair", "from": "#8b8481", "count": 1, "where": "punch 1", "to": null},
+    {"in": "skin", "from": "#a8a19a", "count": 1, "where": "punch 1", "to": null},
+    {"in": "hair", "from": "#531a25", "count": 1, "where": "punch 1", "to": null},
+    {"in": "jeans", "from": "#3d3c50", "count": 1, "where": "punch 1", "to": null},
+    {"in": "jacket", "from": "#858e9a", "count": 1, "where": "jump 1", "to": null},
+    {"in": "skin", "from": "#3f1f24", "count": 1, "where": "dodge 1", "to": null},
+    {"in": "jacket", "from": "#8d6a6a", "count": 1, "where": "walk 1", "to": null},
+    {"in": "shoes", "from": "#837a7b", "count": 1, "where": "walk 1", "to": null}
+  ]
+}

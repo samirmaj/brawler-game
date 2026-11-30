@@ -1,0 +1,159 @@
+{
+  "_comment": "Colours of this character per generated sheet (dark / mid / light shade of each material), written by tools/color_versions.py. Use it to pick a version or build a palette.",
+  "sheets": {
+    "raw/ally_v2/white/base.jpg": {
+      "label": "white bg, first sheets",
+      "measured": "2026-11-30",
+      "colors": {
+        "skin": {"dark": "#885e4f", "mid": "#b17d63", "light": "#bc8767", "pixels": 9871},
+        "hair": {"dark": "#2e1d18", "mid": "#3e2a24", "light": "#50382e", "pixels": 12748},
+        "hood": {"dark": "#8b8a8b", "mid": "#aaaaa3", "light": "#aeaea8", "pixels": 23759},
+        "shirt": {"dark": "#80807d", "mid": "#979896", "light": "#b0b1ab", "pixels": 11869},
+        "jacket": {"dark": "#020204", "mid": "#0f1014", "light": "#1d1d23", "pixels": 68451},
+        "jeans": {"dark": "#203459", "mid": "#406287", "light": "#6990b3", "pixels": 56290},
+        "shoes": {"dark": "#470a1a", "mid": "#591320", "light": "#8a272c", "pixels": 7121},
+        "soles": {"dark": "#bab6b9", "mid": "#d3d0d3", "light": "#fdf9fb", "pixels": 2855}
+      }
+    },
+    "raw/ally_v2/white/poses.jpg": {
+      "label": "white bg, first sheets",
+      "measured": "2026-11-30",
+      "colors": {
+        "skin": {"dark": "#7f5c4e", "mid": "#9e735d", "light": "#a77b63", "pixels": 9183},
+        "hair": {"dark": "#30201c", "mid": "#3f2c26", "light": "#4d372f", "pixels": 16218},
+        "hood": {"dark": "#8c8b8a", "mid": "#a3a49c", "light": "#a9a9a2", "pixels": 21806},
+        "shirt": {"dark": "#7d7d79", "mid": "#939390", "light": "#aaaba5", "pixels": 12460},
+        "jacket": {"dark": "#020203", "mid": "#101014", "light": "#1d1d22", "pixels": 78950},
+        "jeans": {"dark": "#203457", "mid": "#3f5e80", "light": "#6589aa", "pixels": 66587},
+        "shoes": {"dark": "#42121d", "mid": "#561a24", "light": "#712930", "pixels": 6644},
+        "soles": {"dark": "#b6b3b5", "mid": "#cecacc", "light": "#fcf6f7", "pixels": 2965}
+      }
+    },
+    "raw/ally_v2/white/expressions.jpg": {
+      "label": "white bg, first sheets",
+      "measured": "2026-11-30",
+      "colors": {
+        "skin": {"dark": "#835e51", "mid": "#9d7460", "light": "#ab7f65", "pixels": 13826},
+        "hair": {"dark": "#311f1b", "mid": "#3f2c26", "light": "#513830", "pixels": 14044},
+        "hood": {"dark": "#8e8d8b", "mid": "#a3a39b", "light": "#a9a9a3", "pixels": 17618},
+        "shirt": {"dark": "#7e7e7a", "mid": "#9c9c99", "light": "#ababa5", "pixels": 10339},
+        "jacket": {"dark": "#030304", "mid": "#121216", "light": "#1f1e23", "pixels": 61698},
+        "jeans": {"dark": "#233657", "mid": "#416182", "light": "#6689aa", "pixels": 54761},
+        "shoes": {"dark": "#42111d", "mid": "#511825", "light": "#672c34", "pixels": 6164},
+        "soles": {"dark": "#b7b4b7", "mid": "#d7d1d2", "light": "#fcf6f6", "pixels": 2866}
+      }
+    },
+    "raw/ally_v2/white/walk_a.jpg": {
+      "label": "white bg, first sheets",
+      "measured": "2026-11-30",
+      "colors": {
+        "skin": {"dark": "#7e584a", "mid": "#9f735d", "light": "#a97b62", "pixels": 4960},
+        "hair": {"dark": "#2f1f1b", "mid": "#3d2a24", "light": "#4a352d", "pixels": 10493},
+        "hood": {"dark": "#8c8b89", "mid": "#a2a29a", "light": "#a6a6a0", "pixels": 10677},
+        "shirt": {"dark": "#7e7e79", "mid": "#90918f", "light": "#a6a6a0", "pixels": 8090},
+        "jacket": {"dark": "#020203", "mid": "#0f0f13", "light": "#1d1c22", "pixels": 39949},
+        "jeans": {"dark": "#253858", "mid": "#415f7f", "light": "#6487a9", "pixels": 35163},
+        "shoes": {"dark": "#42111c", "mid": "#541924", "light": "#702b31", "pixels": 4133},
+        "soles": {"dark": "#b7b3b5", "mid": "#d2cfcf", "light": "#fbf8f9", "pixels": 1530}
+      }
+    },
+    "raw/ally_v2/white/walk_b.jpg": {
+      "label": "white bg, first sheets",
+      "measured": "2026-11-30",
+      "colors": {
+        "skin": {"dark": "#7e574b", "mid": "#9c6e57", "light": "#a3765e", "pixels": 3597},
+        "hair": {"dark": "#32201c", "mid": "#3d2a25", "light": "#4d342e", "pixels": 7111},
+        "hood": {"dark": "#8a8989", "mid": "#9e9e96", "light": "#a2a29c", "pixels": 8356},
+        "shirt": {"dark": "#7b7c77", "mid": "#8e8e8e", "light": "#a3a39e", "pixels": 6340},
+        "jacket": {"dark": "#020203", "mid": "#0f0e13", "light": "#1d1b22", "pixels": 32537},
+        "jeans": {"dark": "#253553", "mid": "#445d7b", "light": "#61819f", "pixels": 26717},
+        "shoes": {"dark": "#3f151d", "mid": "#501c25", "light": "#6a2d30", "pixels": 3634},
+        "soles": {"dark": "#bab6b8", "mid": "#d0cccc", "light": "#fcf8f7", "pixels": 1108}
+      }
+    },
+    "raw/ally_v2/walk_b_green.jpg": {
+      "label": "green bg, 2k",
+      "measured": "2026-11-30",
+      "colors": {
+        "skin": {"dark": "#af7969", "mid": "#dba490", "light": "#fcbba0", "pixels": 10461},
+        "hair": {"dark": "#372521", "mid": "#402d28", "light": "#45312c", "pixels": 10215},
+        "hood": {"dark": "#878483", "mid": "#9b9b93", "light": "#9e9d96", "pixels": 15768},
+        "shirt": {"dark": "#787974", "mid": "#8b8b8a", "light": "#9fa09b", "pixels": 11395},
+        "jacket": {"dark": "#040407", "mid": "#100f15", "light": "#1c1b25", "pixels": 69934},
+        "jeans": {"dark": "#263555", "mid": "#445b7a", "light": "#627f9d", "pixels": 56412},
+        "shoes": {"dark": "#441721", "mid": "#4d1c25", "light": "#6c2a2e", "pixels": 7035},
+        "soles": {"dark": "#c7b2b7", "mid": "#e7dcdd", "light": "#fdfafb", "pixels": 1242}
+      }
+    },
+    "raw/ally_v2/poses_green.jpg": {
+      "label": "green bg, 2k",
+      "measured": "2026-11-30",
+      "colors": {
+        "skin": {"dark": "#aa7665", "mid": "#e3a78b", "light": "#febe9c", "pixels": 27778},
+        "hair": {"dark": "#372521", "mid": "#412e29", "light": "#47342e", "pixels": 21832},
+        "hood": {"dark": "#878686", "mid": "#9e9e96", "light": "#a2a19c", "pixels": 41823},
+        "shirt": {"dark": "#7c7c78", "mid": "#888885", "light": "#a3a39d", "pixels": 22025},
+        "jacket": {"dark": "#010103", "mid": "#111116", "light": "#1c1d26", "pixels": 167883},
+        "jeans": {"dark": "#233459", "mid": "#415c7f", "light": "#6283a5", "pixels": 140954},
+        "shoes": {"dark": "#42131f", "mid": "#511824", "light": "#6a2a32", "pixels": 13817},
+        "soles": {"dark": "#c7bbbf", "mid": "#f5f0f0", "light": "#fefefd", "pixels": 2999}
+      }
+    },
+    "raw/ally_v2/expressions_green.jpg": {
+      "label": "green bg, 2k",
+      "measured": "2026-11-30",
+      "colors": {
+        "skin": {"dark": "#a77564", "mid": "#eeb090", "light": "#fcc19c", "pixels": 38000},
+        "hair": {"dark": "#392622", "mid": "#43302b", "light": "#4a3630", "pixels": 19140},
+        "hood": {"dark": "#8b8a8a", "mid": "#9d9e98", "light": "#a0a19b", "pixels": 32848},
+        "shirt": {"dark": "#7c7c7b", "mid": "#90918f", "light": "#a5a6a0", "pixels": 19233},
+        "jacket": {"dark": "#020203", "mid": "#121116", "light": "#1d1d26", "pixels": 132208},
+        "jeans": {"dark": "#23375b", "mid": "#426083", "light": "#6487a9", "pixels": 117057},
+        "shoes": {"dark": "#461221", "mid": "#511727", "light": "#68232e", "pixels": 12381},
+        "soles": {"dark": "#c3bcba", "mid": "#f8ebe9", "light": "#fefdfe", "pixels": 4217}
+      }
+    },
+    "raw/ally_v2/base_walk_a_green.jpg": {
+      "label": "green bg, 2k",
+      "measured": "2026-11-30",
+      "colors": {
+        "skin": {"dark": "#946658", "mid": "#dfa689", "light": "#fdbf99", "pixels": 27345},
+        "hair": {"dark": "#372420", "mid": "#422e29", "light": "#4c3630", "pixels": 29736},
+        "hood": {"dark": "#8d8a87", "mid": "#9f9c93", "light": "#a0a098", "pixels": 40771},
+        "shirt": {"dark": "#7c7976", "mid": "#898885", "light": "#a2a099", "pixels": 25668},
+        "jacket": {"dark": "#030205", "mid": "#121217", "light": "#1e1d25", "pixels": 166297},
+        "jeans": {"dark": "#28385c", "mid": "#415a7b", "light": "#6182a1", "pixels": 137256},
+        "shoes": {"dark": "#46111f", "mid": "#531927", "light": "#74272d", "pixels": 13355},
+        "soles": {"dark": "#c2b4b3", "mid": "#e3d3d5", "light": "#fdfcfd", "pixels": 3164}
+      }
+    },
+    "raw/ally_v2/walk_a_green_light.jpg": {
+      "label": "green, lighter skin prompt",
+      "measured": "2026-11-30",
+      "colors": {
+        "skin": {"dark": "#ad7b6b", "mid": "#e3ad98", "light": "#fecaab", "pixels": 12996},
+        "hair": {"dark": "#35231f", "mid": "#432e2a", "light": "#4c362f", "pixels": 17260},
+        "hood": {"dark": "#bfb7ae", "mid": "#f8f5ef", "light": "#faf7f2", "pixels": 26390},
+        "shirt": {"dark": "#aeaba5", "mid": "#d0cbc3", "light": "#faf8f2", "pixels": 16030},
+        "jacket": {"dark": "#020204", "mid": "#121215", "light": "#1d1d23", "pixels": 86234},
+        "jeans": {"dark": "#273a5b", "mid": "#425c7b", "light": "#61809d", "pixels": 74767},
+        "shoes": {"dark": "#411720", "mid": "#551d27", "light": "#6e292f", "pixels": 8189},
+        "soles": {"dark": "#b9b0af", "mid": "#f6eef1", "light": "#fdfcfc", "pixels": 1474}
+      }
+    },
+    "raw/ally-art/roxy-punch-green.png": {
+      "label": "codex, png",
+      "measured": "2026-11-30",
+      "colors": {
+        "skin": {"dark": "#b87464", "mid": "#f5ae90", "light": "#fbbb9c", "pixels": 11870},
+        "hair": {"dark": "#3c2824", "mid": "#4c2e2a", "light": "#50302c", "pixels": 5906},
+        "hood": {"dark": "#878184", "mid": "#a49e9a", "light": "#a7a19d", "pixels": 22808},
+        "shirt": {"dark": "#7d7977", "mid": "#888381", "light": "#a59f9a", "pixels": 15174},
+        "jacket": {"dark": "#0f0c0f", "mid": "#19151b", "light": "#211d26", "pixels": 73921},
+        "jeans": {"dark": "#2f3d5d", "mid": "#465e81", "light": "#6987a9", "pixels": 78359},
+        "shoes": {"dark": "#481823", "mid": "#571c27", "light": "#742a35", "pixels": 11065},
+        "soles": {"dark": "#d5c3c2", "mid": "#f7ece2", "light": "#fbf6f0", "pixels": 2598}
+      }
+    }
+  }
+}

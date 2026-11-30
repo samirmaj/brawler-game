@@ -1,0 +1,42 @@
+{
+  "_comment": "Slugger: guard pose from Flow; missing animations use procedural stand-ins until their sheets are imported.",
+  "name": "Slugger",
+  "frame_size": [216, 216],
+  "anchor": [108, 208],
+  "hp": 45,
+  "walk_speed": [115, 60],
+  "hurtbox": [-21, -136, 41, 136],
+  "shadow": 63,
+  "score": 150,
+  "animations": {
+    "idle": {"file": "idle.png", "frames": 1, "fps": 1, "breathe": [1, 2.0], "status": "draft"},
+    "swing": {"file": "idle.png", "frames": 4, "fps": 5, "loop": false, "motion": "lunge"}
+  },
+  "moves": {
+    "swing": {
+      "_comment": "Slow 2-frame wind-up you can see coming, then a long-reach swing.",
+      "animation": "swing",
+      "damage": 14,
+      "hitbox": [10, -140, 95, 70],
+      "active": [2, 2],
+      "knockback": 260,
+      "knockdown": true,
+      "hitstop": 0.08,
+      "depth_range": 20
+    }
+  },
+  "ai": {
+    "moves": ["swing"],
+    "attack_range": 105,
+    "depth_tolerance": 12,
+    "keep_distance": 200,
+    "cooldown": [1.6, 2.6],
+    "aggression": 0.7,
+    "reaction": [0.3, 0.6],
+    "speed_scale": 0.8
+  },
+  "sprite_import": {
+    "height": 137
+  },
+  "portrait": "portrait.png"
+}
