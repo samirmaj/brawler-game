@@ -10,3 +10,6 @@ backups/
 art_guides/**
 !art_guides/**/
 !art_guides/**/*.md
+
+# experimental renders of the refined import
+**/_lab/

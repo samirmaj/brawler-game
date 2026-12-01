@@ -234,3 +234,21 @@ Hand cleanup is done in Aseprite, on the practice copy:
     python tools/promote_edits.py ally_edit ally_v2 idle    # to the real fighter when happy
 
 The file is indexed with the locked palette ordered by material ramps (entries named "hoodie 3/6", for shading ink). It has a `sprite` layer, a `still (linked)` layer when the bottom of every frame is identical (edit once, all frames change), and a hidden `reference (not exported)` layer with the import before any hand edits. On save, visible layers are flattened (never layers whose name starts with "ref"), the PNG is written, the edit layer records the changes, and changed frame durations go into fighter.json. Don't resize the canvas. Added or removed frames can't be hand edits: `save ... --as NEW` keeps them as a new animation. Aseprite's own path: set the `ASEPRITE` environment variable if it isn't found.
+
+## Scorecard: how well a sprite captures its reference (tools/sprite_score.py)
+
+    python tools/sprite_score.py ally_v2 idle --also ally_edit --names "current" "edited"
+
+Analyses the reference sheet from the import recipe at full resolution (materials from color_rules.json, per-material tone levels learned from the reference, thin dark lines as 1-px centre lines; picture: `art_guides/<f>/reference_<anim>.png`), registers every sprite frame onto its pose and scores it. Match: silhouette, material, tone (areas only), line recall and precision. Quality: line width (1.00 = every line 1 px), doubled corners, stray colours, single-pixel tone specks, flicker. `score_<anim>.png` shows the table plus a diagnostic row per version (red wrong material, orange wrong tone, cyan missed line, magenta extra line, yellow speck). Any change to the import should be judged with it: match must not drop while quality improves. Baseline (idle, Dec 2026): line width 2.28, doubled corners 24/100, tone match 81%, material match 91%.
+
+### Refined import, phase 2: fill by material and tone (tools/refine_import.py)
+
+`python tools/refine_import.py ally_v2 idle` re-colours the area pixels of the current import from the reference analysis (majority material and tone in each pixel's footprint; only pixels whose material or tone disagrees change, so deliberate hue variety like the jacket's highlights stays). Geometry, lines and the patched face are kept. Output: `content/characters/<f>/_lab/<anim>_fill.png` (not in git, nothing in the fighter changes). Idle result: tone match 81% -> 91%, stray colours 10.8 -> 8.2 /1000 px, specks 27.2 -> 25.6, about 600 px recoloured per frame. Line quality is unchanged: that's phase 3.
+
+### Refined import, phase 3: 1-px lines
+
+`refine_import.py` also writes `_lab/<anim>_lines.png`: the silhouette gets a 1-px outline (corner pixels of L-steps removed so it steps diagonally, always a truly dark colour from the reference's own edge), inner lines are drawn 1 px wide from the reference's centre lines (pixel-perfect), and the doubled half of today's thick lines next to them becomes area colour. Dark materials (jacket, gloves) are not thinned: their rim is shading. Idle: line width 2.27 -> 2.00 (the jacket and the patched face keep theirs), flicker 36 -> 27, material/tone match unchanged. The scorecard's corner count now counts only real L-corners in 1-px lines (they were rare: under 1 per 100 line px).
+
+### Native grid (Dec 2026 finding)
+
+Codex draws pixel art on its own grid (~5.7 source px per pixel, the idle pose is 42x79 of those). Today's import samples it at 2.22 sprite px per Codex px (detail 2 x size 0.9): not a whole number, so every Codex pixel becomes 2 or 3 sprite pixels and clean staircase lines turn into uneven blocks (34.8% uneven outline steps). Sampling on the reference's own grid (middle of each cell, most common palette colour; `refine_import.native_sheets`) gives the reference's bold lines and regular steps back (9.7% uneven steps, line recall 99.8%); shown at exact 2x it is 158 px tall. The silhouette is closed with a dark outline, and the face can take half-cell detail nested in the 2x2 blocks. Output: `_lab/idle_native1x.png`, `_lab/idle_native2x.png`. Phases 2/3 (re-colouring / thinning at 2.22x) didn't remove the noise and are superseded by this direction. Note: quality numbers depend on scale; score 2x versions at their native size.

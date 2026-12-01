@@ -3,6 +3,7 @@
     python tools/aseprite_bridge.py open ally_edit idle      # write idle.aseprite and launch Aseprite
     python tools/aseprite_bridge.py save ally_edit idle      # after saving in Aseprite (Ctrl+S): back into the game
     python tools/aseprite_bridge.py save ally_edit walk --as walk_test   # keep it as a new animation instead
+    python tools/aseprite_bridge.py save ally_edit idle --file ally_01   # you used "Save As" with another name
     python tools/aseprite_bridge.py status ally_edit         # which .aseprite files have unsaved-back work
 
 The .aseprite file is written and read directly (the format is documented), so no Aseprite
@@ -15,7 +16,10 @@ command line is needed. What you get in Aseprite:
   * layer "sprite": the frames
   * layer "still (linked)": if the bottom of every frame is identical (the locked idle legs),
     that part is its own layer with linked cels: edit it once, every frame changes
-  * layer "reference (not exported)": hidden, the import before any hand edits, to compare
+  * layer "reference (not exported)": hidden, on top, the import before any hand edits, to
+    compare (switch it on: it overlays the sprite at half opacity)
+  Layers bottom to top: sprite, still, reference. Aseprite opens on the bottom layer, so
+  you can paint straight away.
 
 save composites the visible layers (never the reference layer, nor any layer whose name
 starts with "ref"), writes the strip PNG (old one to _backup/), records your changes in the
@@ -349,20 +353,25 @@ def cmd_open(fighter, name, launch=True, fresh=False):
             k = ref_strip[..., :3].reshape(-1, 3).astype(np.int32)
             near = ((k[:, None] - pal_rgb[None]) ** 2).sum(-1).argmin(1) + 1
             ref = np.where(ref_strip[..., 3].reshape(-1) > 0, near, 0).astype(np.uint8).reshape(ref_strip.shape[:2])
-            layers.append({"name": REF_NAME, "visible": False, "opacity": 128})
+        # Aseprite makes the BOTTOM layer active when it opens a file: "sprite" goes first,
+        # the hidden reference last (on top, so switching it on overlays the original)
         li_main = len(layers)
         layers.append({"name": MAIN_NAME, "visible": True})
         li_still = None
         if still_y < fh:
             li_still = len(layers)
             layers.append({"name": STILL_NAME, "visible": True})
+        li_ref = None
+        if ref is not None:
+            li_ref = len(layers)
+            layers.append({"name": REF_NAME, "visible": False, "opacity": 128})
         frames = []
         for i in range(n):
             cels = {}
             if ref is not None:
                 c = crop_cel(ref[:, i * fw:(i + 1) * fw])
                 if c:
-                    cels[0] = ("img", *c)
+                    cels[li_ref] = ("img", *c)
             body = idx[i].copy()
             body[still_y:] = 0
             c = crop_cel(body)
@@ -378,6 +387,8 @@ def cmd_open(fighter, name, launch=True, fresh=False):
             frames.append({"duration": int(dur[i]), "cels": cels})
         ase_p.parent.mkdir(exist_ok=True)
         write_ase(ase_p, fw, fh, layers, frames, pal, [(0, n - 1, name)])
+        st = png.stat()                   # same time as the PNG: only a save in Aseprite counts as new work
+        os.utime(ase_p, (st.st_atime, st.st_mtime))
         print(f"wrote {ase_p}  ({n} frames, {len(pal) - 1} colours"
               + (f", rows {still_y}+ shared in '{STILL_NAME}'" if li_still is not None else "") + ")")
     if launch:
@@ -389,11 +400,14 @@ def cmd_open(fighter, name, launch=True, fresh=False):
             print("Aseprite not found (set the ASEPRITE environment variable to Aseprite.exe) - open the file by hand")
 
 
-def cmd_save(fighter, name, as_name=None):
+def cmd_save(fighter, name, as_name=None, file=None):
     folder = find(fighter)
     raw, a, n, dur = anim_info(folder, name)
     fw, fh = raw["frame_size"]
     ase_p = folder / DIR / f"{name}.aseprite"
+    if file:                              # saved under another name in Aseprite ("Save As")
+        ase_p = Path(file) if Path(file).suffix else folder / DIR / f"{file}.aseprite"
+        print(f"reading {ase_p.name}")
     if not ase_p.exists():
         sys.exit(f"no {ase_p} - run open first")
     ase = read_ase(ase_p)
@@ -471,6 +485,8 @@ def main():
     ap.add_argument("--no-launch", action="store_true", help="open: only write the file")
     ap.add_argument("--fresh", action="store_true", help="open: rewrite the file from the PNG even if it has newer work")
     ap.add_argument("--as", dest="as_name", help="save: write a new animation with this name instead")
+    ap.add_argument("--file", help="save: read this .aseprite instead of <animation>.aseprite "
+                                   "(a name in the aseprite folder, e.g. ally_01, or a path)")
     args = ap.parse_args()
     if args.command == "status":
         cmd_status(args.fighter)
@@ -479,7 +495,7 @@ def main():
     elif args.command == "open":
         cmd_open(args.fighter, args.animation, not args.no_launch, args.fresh)
     else:
-        cmd_save(args.fighter, args.animation, args.as_name)
+        cmd_save(args.fighter, args.animation, args.as_name, args.file)
 
 
 if __name__ == "__main__":
