@@ -171,9 +171,11 @@ def recipe_for(folder, anim):
     rp = folder / "recipes.json"
     steps = json.loads(rp.read_text(encoding="utf-8"))["steps"] if rp.exists() else []
     for s in steps:
-        if s["tool"] == "import_sprites" and s["key"] == anim:
+        if s["tool"] in ("import_sprites", "import_native") and s["key"] == anim:
             a = s["args"]
             get = lambda flag, d: float(a[a.index(flag) + 1]) if flag in a else d  # noqa: E731
+            if s["tool"] == "import_native":            # native grid shown at exactly 2x
+                return {"sheet": ROOT / a[0], "detail": 2, "size": 1}
             return {"sheet": ROOT / a[0], "detail": get("--detail", 1), "size": get("--size", 1)}
     sys.exit(f"no import recipe for '{anim}' in {folder.name}/recipes.json")
 
@@ -450,6 +452,13 @@ def main():
     specs = [args.fighter] + args.also
     per_cell = [g / float(v.split("@")[1]) if "@" in v else cell for v in specs]
     versions = [load_version(v.split("@")[0], args.animation) for v in specs]
+    # an exact integer scale ("@2") is scored at its native size: one pixel per Codex pixel, so
+    # specks, steps and stray colours aren't hidden inside 2x2 blocks
+    for j, v in enumerate(specs):
+        if "@" in v and float(v.split("@")[1]).is_integer() and int(float(v.split("@")[1])) > 1:
+            n = int(float(v.split("@")[1]))
+            versions[j] = (versions[j][0] + " (native)", [f[::n, ::n] for f in versions[j][1]])
+            per_cell[j] = g
     if args.names:
         versions = [(nm, fr) for nm, (_, fr) in zip(args.names + [l for l, _ in versions][len(args.names):], versions)]
     results = []

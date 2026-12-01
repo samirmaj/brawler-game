@@ -1,0 +1,16 @@
+{
+  "_comment": "Materials and off-colour rules. See tools/color_rules.py. A colour may be listed in several materials. 'everywhere' = allowed inside any material (outline, seams).",
+  "everywhere": ["#0e0b0f", "#1e1723"],
+  "materials": {
+    "hoodie": ["#71676e", "#877e7f", "#a69f9a", "#f7efea"],
+    "hair": ["#462928", "#59302e", "#884a4e"],
+    "skin": ["#935551", "#ca7d6d", "#b09c98", "#f8b496"],
+    "jacket": ["#27212e", "#391f22", "#2f293b", "#413848", "#5b4d57"],
+    "jeans": ["#2e3553", "#3a4b6d", "#476183", "#6484a7"],
+    "shoes": ["#581826", "#732130", "#8b686b"],
+    "soles": ["#b39897", "#e2c6bb", "#f7e5da"]
+  },
+  "unassigned": [],
+  "rules": [],
+  "found": []
+}

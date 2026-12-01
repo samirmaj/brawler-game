@@ -2,7 +2,7 @@
   "_comment": "Top-level game settings. 'player' is a folder name in content/characters/, 'stages' are folder names in content/stages/ played in order.",
   "title": "STREET FIST",
   "resolution": [640, 360],
-  "player": "ally_v2",
+  "player": "ally_native",
   "lives": 3,
   "stages": ["street"],
   "controls": {

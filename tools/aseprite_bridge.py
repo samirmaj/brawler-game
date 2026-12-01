@@ -67,7 +67,7 @@ def _chunk(ctype: int, data: bytes) -> bytes:
     return struct.pack("<IH", len(data) + 6, ctype) + data
 
 
-def write_ase(path: Path, w: int, h: int, layers, frames, palette, tags, transparent=0):
+def write_ase(path: Path, w: int, h: int, layers, frames, palette, tags, transparent=0, grid=16):
     """Indexed (8-bit) .aseprite.
     layers:  [{"name", "visible", "opacity"}] bottom first
     frames:  [{"duration": ms, "cels": {layer_index: ("img", x, y, uint8 HxW) | ("link", frame_index)}}]
@@ -110,7 +110,7 @@ def write_ase(path: Path, w: int, h: int, layers, frames, palette, tags, transpa
             struct.pack("<I", n) + data
     header = struct.pack("<IHHHHHIHII", 128 + len(body), 0xA5E0, len(frames), w, h, 8, 1, 100, 0, 0)
     header += struct.pack("<B", transparent) + bytes(3)
-    header += struct.pack("<HBBhhHH", len(palette) % 256 if len(palette) != 256 else 0, 1, 1, 0, 0, 16, 16)
+    header += struct.pack("<HBBhhHH", len(palette) % 256 if len(palette) != 256 else 0, 1, 1, 0, 0, grid, grid)
     header += bytes(84)
     assert len(header) == 128
     path.write_bytes(header + body)
@@ -319,7 +319,7 @@ def aseprite_exe():
     return next((c for c in cands if c and os.path.exists(c)), None)
 
 
-def cmd_open(fighter, name, launch=True, fresh=False):
+def cmd_open(fighter, name, launch=True, fresh=False, grid=16):
     folder = find(fighter)
     raw, a, n, dur = anim_info(folder, name)
     fw, fh = raw["frame_size"]
@@ -386,7 +386,7 @@ def cmd_open(fighter, name, launch=True, fresh=False):
                     cels[li_still] = ("link", 0)
             frames.append({"duration": int(dur[i]), "cels": cels})
         ase_p.parent.mkdir(exist_ok=True)
-        write_ase(ase_p, fw, fh, layers, frames, pal, [(0, n - 1, name)])
+        write_ase(ase_p, fw, fh, layers, frames, pal, [(0, n - 1, name)], grid=grid)
         st = png.stat()                   # same time as the PNG: only a save in Aseprite counts as new work
         os.utime(ase_p, (st.st_atime, st.st_mtime))
         print(f"wrote {ase_p}  ({n} frames, {len(pal) - 1} colours"
@@ -483,6 +483,8 @@ def main():
     ap.add_argument("fighter")
     ap.add_argument("animation", nargs="?")
     ap.add_argument("--no-launch", action="store_true", help="open: only write the file")
+    ap.add_argument("--grid", type=int, default=16,
+                    help="open: Aseprite's grid size (2 for native x2 sprites: View > Grid shows the Codex pixels)")
     ap.add_argument("--fresh", action="store_true", help="open: rewrite the file from the PNG even if it has newer work")
     ap.add_argument("--as", dest="as_name", help="save: write a new animation with this name instead")
     ap.add_argument("--file", help="save: read this .aseprite instead of <animation>.aseprite "
@@ -493,7 +495,7 @@ def main():
     elif not args.animation:
         sys.exit("which animation?")
     elif args.command == "open":
-        cmd_open(args.fighter, args.animation, not args.no_launch, args.fresh)
+        cmd_open(args.fighter, args.animation, not args.no_launch, args.fresh, args.grid)
     else:
         cmd_save(args.fighter, args.animation, args.as_name, args.file)
 

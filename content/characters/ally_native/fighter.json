@@ -1,0 +1,102 @@
+{
+  "_comment": "PRACTICE COPY: idle is the native-grid x2 render (face B). Paint with: python tools/aseprite_bridge.py open ally_native idle --grid 2",
+  "name": "Ally",
+  "frame_size": [240, 216],
+  "anchor": [120, 208],
+  "hp": 100,
+  "walk_speed": [170, 85],
+  "jump_velocity": 640,
+  "hurtbox": [-24, -156, 47, 156],
+  "shadow": 63,
+  "on_hit": "dodge",
+  "dodge_speed": 320,
+  "dodge_time": 0.3,
+  "placeholder": {
+    "colors": {"shirt": [40, 110, 200], "pants": [30, 30, 40], "hair": [230, 190, 60]},
+    "scale": 2.8
+  },
+  "animations": {
+    "idle": {
+      "file": "idle.png",
+      "frames": 6,
+      "status": "draft",
+      "durations": [160, 160, 160, 160, 160, 160],
+      "loop": true
+    },
+    "punch": {
+      "file": "punch.png",
+      "frames": 6,
+      "durations": [40, 40, 40, 90, 60, 50],
+      "loop": false,
+      "status": "draft"
+    },
+    "knockout": {
+      "file": "knockout.png",
+      "frames": 4,
+      "durations": [50, 110, 110, 100],
+      "loop": false,
+      "status": "draft"
+    },
+    "jump": {"file": "jump.png", "frames": 1, "fps": 12, "loop": true, "status": "draft"},
+    "jump_kick": {
+      "file": "jump_kick.png",
+      "frames": 3,
+      "durations": [80, 120, 120],
+      "loop": false,
+      "status": "draft"
+    },
+    "dodge": {"file": "dodge.png", "frames": 1, "fps": 12, "loop": true, "status": "draft"},
+    "walk": {
+      "file": "walk.png",
+      "frames": 4,
+      "durations": [125, 125, 125, 125],
+      "status": "draft",
+      "loop": true
+    }
+  },
+  "moves": {
+    "punch": {
+      "animation": "punch",
+      "input": "attack",
+      "when": "ground",
+      "damage": 7,
+      "hitbox": [20, -143, 55, 46],
+      "active": [3, 3],
+      "knockback": 105,
+      "hitstun": 0.35,
+      "chain": ["punch_finisher"],
+      "chain_from_frame": 3,
+      "chain_requires_hit": true,
+      "depth_range": 18,
+      "_comment": "Jab: Codex 6-frame punch (guard, wind-up, extend, full, recoil, guard). Hits on the full extension."
+    },
+    "punch_finisher": {
+      "_comment": "Knockout punch (single variant in this test).",
+      "animation": "knockout",
+      "input": "attack",
+      "chain_only": true,
+      "damage": 14,
+      "hitbox": [20, -116, 47, 31],
+      "active": [1, 3],
+      "knockdown": true,
+      "launch": 520,
+      "knockback": 315,
+      "hitstop": 0.09,
+      "lunge": 60,
+      "depth_range": 18
+    },
+    "jump_kick": {
+      "animation": "jump_kick",
+      "input": "attack",
+      "when": "air",
+      "damage": 12,
+      "hitbox": [20, -85, 66, 80],
+      "active": [1, 2],
+      "depth_range": 18,
+      "knockdown": true,
+      "knockback": 273,
+      "hitstop": 0.07
+    }
+  },
+  "sprite_import": {}
+}

@@ -13,6 +13,9 @@ Checks (FAIL = must fix, WARN = look at it):
   halo      FAIL  light pixels on the silhouette edge, diagonal corners included
   lone      WARN  pixels unlike all 8 neighbours (noise)
   specks    FAIL  little pixel groups floating free of the body
+  spurs     FAIL  outline pixels sticking out of the silhouette (attached by one side or only
+                  a corner), and pixels attached only diagonally: the "spikes" a soft edge leaves.
+                  2x sprites are checked on their drawn pixels (2x2 blocks)
   ground    WARN  feet not on the anchor line (ground animations only)
   scale     WARN  head size differs >12% from the idle (sheets mixed at wrong size)
   flicker   WARN  pixels that changed since the previous frame although that body part
@@ -44,7 +47,7 @@ from import_sprites import head_width  # noqa: E402
 
 AIR = {"jump", "jump_kick", "knockdown", "dodge"}  # not expected to stand on the ground line
 COLORS = {"palette": (255, 0, 255), "specks": (255, 40, 40), "clipped": (255, 40, 40),
-          "halo": (0, 230, 255), "lone": (255, 230, 0), "flicker": (255, 140, 0)}
+          "halo": (0, 230, 255), "lone": (255, 230, 0), "spurs": (255, 60, 60), "flicker": (255, 140, 0)}
 
 
 def audit_frame(f: np.ndarray, pal, ref_head, anchor, ground: bool):
@@ -84,6 +87,16 @@ def audit_frame(f: np.ndarray, pal, ref_head, anchor, ground: bool):
     else:
         specks = np.zeros_like(solid)
     res["specks"] = (int(specks.sum()), specks)
+    # spurs, judged on the drawn pixels: an exact 2x sprite is checked at half size
+    sc = 2 if (solid.shape[0] % 2 == 0 and solid.shape[1] % 2 == 0
+               and np.array_equal(np.repeat(np.repeat(ff[::2, ::2], 2, 0), 2, 1), ff)) else 1
+    sa, sl = solid[::sc, ::sc], lum[::sc, ::sc]
+    nbm = lambda m, dy, dx: np.pad(m, 1)[1 + dy:1 + dy + m.shape[0], 1 + dx:1 + dx + m.shape[1]]  # noqa: E731
+    n4 = nbm(sa, -1, 0).astype(int) + nbm(sa, 1, 0) + nbm(sa, 0, -1) + nbm(sa, 0, 1)
+    n8 = n4 + nbm(sa, -1, -1) + nbm(sa, -1, 1) + nbm(sa, 1, -1) + nbm(sa, 1, 1)
+    sp = (sa & (sl < 0.13) & ((n4 <= 1) | (n8 <= 2))) | (sa & (n4 == 0))
+    spurs = np.repeat(np.repeat(sp, sc, 0), sc, 1)[:solid.shape[0], :solid.shape[1]]
+    res["spurs"] = (int(sp.sum()), spurs)
     border = np.zeros_like(solid)
     border[0, :] = border[-1, :] = border[:, 0] = border[:, -1] = True
     clipped = solid & border
@@ -99,7 +112,7 @@ def audit_frame(f: np.ndarray, pal, ref_head, anchor, ground: bool):
 
 
 SEVERITY = {"palette": "FAIL", "alpha": "FAIL", "clipped": "FAIL", "empty": "FAIL",
-            "halo": "FAIL", "lone": "WARN", "specks": "FAIL", "ground": "WARN", "scale": "WARN",
+            "halo": "FAIL", "lone": "WARN", "specks": "FAIL", "spurs": "FAIL", "ground": "WARN", "scale": "WARN",
             "flicker": "WARN"}
 LIMITS = {"halo": 2, "lone": 3, "ground": 1, "scale": 12, "flicker": 40}   # allowed amounts before it counts
 
